@@ -6,11 +6,11 @@ import { Loader2, ArrowLeft, Calendar } from 'lucide-react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 
 const GroupDetailContent = () => {
-  const params = useParams();
+  const params = useParams<{ groupId: string }>();
   const router = useRouter();
   const searchParams = useSearchParams();
   
-  const categoryId = params.id;
+  const categoryId = params.groupId;
   const groupName = searchParams.get('name') || "Group Detail";
 
   const [posts, setPosts] = useState<any[]>([]);
@@ -85,7 +85,7 @@ const GroupDetailContent = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
               /* クリックで記事詳細ページへ移動 */
-              onClick={() => router.push(`/posts/${item.id}`)}
+              onClick={() => router.push(`/groups/${categoryId}/posts/${item.id}`)}
               className="group cursor-pointer"
             >
               <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] mb-6 border border-white/5 bg-zinc-900">
