@@ -1,0 +1,35 @@
+[
+  {
+    "label": "第1回投票",
+    "rank": 42,
+    "diff": "→",
+    "total": 184088,
+    "k_votes": null,
+    "k_rank": null,
+    "g_votes": null,
+    "g_rank": null,
+    "benefit": 0
+  },
+  {
+    "label": "第2回投票",
+    "rank": 48,
+    "diff": "6↓",
+    "total": 466047,
+    "k_votes": 38581,
+    "k_rank": 46,
+    "g_votes": 228691,
+    "g_rank": 44,
+    "benefit": 0
+  },
+  {
+    "label": "第1回生存者発表式",
+    "rank": 50,
+    "diff": "2↓",
+    "total": 650135,
+    "k_votes": 38581,
+    "k_rank": 46,
+    "g_votes": 228691,
+    "g_rank": 44,
+    "benefit": 0
+  }
+]

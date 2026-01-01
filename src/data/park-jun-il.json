@@ -1,0 +1,79 @@
+[
+  {
+    "label": "第1回投票",
+    "rank": 31,
+    "diff": "→",
+    "total": 405124,
+    "k_votes": null,
+    "k_rank": null,
+    "g_votes": null,
+    "g_rank": null,
+    "benefit": 0
+  },
+  {
+    "label": "第2回投票",
+    "rank": 33,
+    "diff": "2↓",
+    "total": 1190885,
+    "k_votes": 125907,
+    "k_rank": 28,
+    "g_votes": 490990,
+    "g_rank": 29,
+    "benefit": 0
+  },
+  {
+    "label": "第1回生存者発表式",
+    "rank": 35,
+    "diff": "2↓",
+    "total": 1596009,
+    "k_votes": 125907,
+    "k_rank": 28,
+    "g_votes": 490990,
+    "g_rank": 29,
+    "benefit": 100000
+  },
+  {
+    "label": "第3回投票",
+    "rank": 13,
+    "diff": "22↑",
+    "total": 3763108,
+    "k_votes": 449730,
+    "k_rank": 13,
+    "g_votes": 1255296,
+    "g_rank": 16,
+    "benefit": 0
+  },
+  {
+    "label": "第2回生存者発表式",
+    "rank": 13,
+    "diff": "→",
+    "total": 3763108,
+    "k_votes": 449730,
+    "k_rank": 13,
+    "g_votes": 1255296,
+    "g_rank": 16,
+    "benefit": 250000
+  },
+  {
+    "label": "第4回投票",
+    "rank": 21,
+    "diff": "8↓",
+    "total": 1145306,
+    "k_votes": null,
+    "k_rank": null,
+    "g_votes": null,
+    "g_rank": null,
+    "benefit": 0
+  },
+  {
+    "label": "第3回生存者発表式",
+    "rank": 21,
+    "diff": "→",
+    "total": 1145306,
+    "k_votes": null,
+    "k_rank": null,
+    "g_votes": null,
+    "g_rank": null,
+    "benefit": 0
+  }
+]

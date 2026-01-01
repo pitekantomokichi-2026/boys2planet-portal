@@ -1,0 +1,113 @@
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { Loader2, ArrowLeft, Calendar } from 'lucide-react';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
+
+const GroupDetailPage = () => {
+  const params = useParams();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  
+  // URLの /groups/[id] から IDを取得
+  const categoryId = params.id;
+  // 一覧から引き継いだグループ名をURLクエリから取得（後述の一覧側修正とセット）
+  const groupName = searchParams.get('name') || "Group Detail";
+
+  const [posts, setPosts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!categoryId) return;
+
+    const fetchGroupPosts = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `https://tomokichi.net/boysplanet2/wp-json/wp/v2/posts?_embed&categories=${categoryId}&per_page=20`
+        );
+        const data = await response.json();
+        
+        const formatted = data.map((post: any) => ({
+          id: String(post.id),
+          date: new Date(post.date).toLocaleDateString('ja-JP').replace(/\//g, '.'),
+          title: post.title.rendered,
+          image: post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "https://via.placeholder.com/800x600/2a2a2a/ffffff?text=NO+IMAGE"
+        }));
+        
+        setPosts(formatted);
+      } catch (error) {
+        console.error("Error fetching group posts:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchGroupPosts();
+  }, [categoryId]);
+
+  if (loading) return (
+    <div className="flex justify-center items-center min-h-screen bg-zinc-950 text-purple-500">
+      <Loader2 className="animate-spin" size={40} />
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-zinc-950 text-white">
+      <main className="pt-[100px] md:pt-[120px]">
+        <div className="max-w-[1400px] mx-auto px-6 pb-40">
+          
+          {/* 戻るボタン：router.back() を使用 */}
+          <button 
+            onClick={() => router.back()} 
+            className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors mb-12 group"
+          >
+            <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+            <span className="text-[10px] font-black tracking-widest uppercase">Back to Groups</span>
+          </button>
+
+          <div className="mb-20">
+            <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-white uppercase">
+              {groupName}
+            </h2>
+            <p className="text-purple-500 text-[10px] font-black tracking-[0.4em] uppercase mt-2">
+              Activity Archive
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {posts.map((item, index) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.05 }}
+                // 投稿個別ページへの遷移（必要に応じて作成）
+                onClick={() => console.log("Post clicked:", item.id)}
+                className="group cursor-pointer"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] mb-6 border border-white/5">
+                  <img src={item.image} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                </div>
+                <div className="px-2">
+                  <div className="text-[10px] font-black text-zinc-500 mb-3 uppercase tracking-widest flex items-center gap-2">
+                    <Calendar size={12} /> {item.date}
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors" dangerouslySetInnerHTML={{ __html: item.title }} />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {posts.length === 0 && (
+            <div className="text-zinc-600 text-center py-20 font-black tracking-widest uppercase text-xs">
+              No entries found for this group.
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default GroupDetailPage;
